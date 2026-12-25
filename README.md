@@ -1,36 +1,23 @@
-<p align="center"><img src="social/social-preview-1280x640.png" alt="Zyvor Kubeza: Kubernetes for the edge, made calm" width="720"></p>
+<div align="center">
 
-# Zyvor Kubeza
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/social/kubeza-banner-dark.png">
+  <img src="docs/social/kubeza-banner-light.png" width="840" alt="Zyvor Kubeza: a small Kubernetes for edge sites, built on K3s with gateway and network included.">
+</picture>
 
-**Kubernetes for the edge. Made calm.**
+[![License: Zyvor Production Licence v2.0](https://img.shields.io/badge/license-Zyvor_Production_Licence_v2.0-0071e3)](LICENSE)
+
+[Quickstart](#quickstart) &nbsp;·&nbsp; [Website](https://zyvorai.github.io/zyvor-kubeza-public/) &nbsp;·&nbsp; [Releases](https://github.com/zyvorai/zyvor-kubeza-public/releases) &nbsp;·&nbsp; [Status](#status)
+
+</div>
 
 A small Kubernetes distribution for edge sites and private clouds, **built on K3s**, with the gateway and the network already in the box. CLI: `zkube`. One binary.
 
 > Early access. A pre-release for testing is available: [v0.1.0-rc6](https://github.com/zyvorai/zyvor-kubeza-public/releases/tag/v0.1.0-rc6) (Linux amd64 and arm64, not for production). This repository is the public face of the project: overview, status and the website. The source repository is private.
 
-Site: https://zyvorai.github.io/zyvor-kubeza-public/
-
-## Why Kubeza
-
-You run clusters in shops, plants and racks nobody visits. Kubeza picks the pieces an edge site needs, ships them together, and gives you one tool to check, install, upgrade and back them up.
-
-- **Built on K3s.** A pinned, checksum-verified upstream K3s underneath. Kubeza does not fork or patch it.
-- **Setura Gateway built in.** The Setura Gateway API controller replaces the default ingress, so you configure traffic with the standard Gateway API from day one.
-- **zkube-net, our own built-in CNI.** nftables NetworkPolicy enforcement, VXLAN, hostgw and WireGuard backends, and `zkube why net SRC DST PORT` to explain any allow or deny and name the rule that decided it.
-- **One stdlib-only Go binary.** `zkube` has no third-party dependencies. Install, join nodes, upgrade, back up and audit from one command line.
-- **Offline-first.** Build a bundle with checksums on a connected machine, carry it to an air-gapped site, install with `--offline`.
-- **The licence never stops a running cluster.** The licence is a signed offline key checked locally. If it expires or is missing, a running cluster keeps running.
-- **No phone-home.** Nothing is sent to us. Support bundles redact secrets and are never uploaded.
-- **Preflight, plan and dry-run.** `zkube preflight` says what the node still needs; `zkube plan` and `--dry-run` show what would change before it does.
-- **Tested on multiple nodes.** Two nodes on the VXLAN, hostgw and WireGuard backends and a three-node WireGuard mesh, with deny and allow policy and node drain, on VMs. Real-hardware results are still to come.
-- **Optional eBPF enforcement.** NetworkPolicy enforced by BPF netfilter programs with `--dataplane ebpf` (Linux 6.6 or newer); nftables stays the default and the automatic fallback. Same behaviour in our tests; it is not faster.
-- **Netra visibility.** With the Netra add-on (licensed separately), `zkube net drops` shows dropped packets with reasons and pod names, and `zkube net flows --netra` shows flows.
-- **A read-only web console.** `zkube ui` shows health, nodes, gateway, backups and security, with username and password sign-in and built-in HTTPS. It only suggests commands.
-- **Pinned add-ons.** cert-manager, KubeVirt and CDI are pinned to real upstream releases and verified by sha256 when enabled.
-- **Doctor and smoke.** `zkube doctor --smoke` checks nodes, CRDs, the GatewayClass and the controller, then sends a real request.
-- **`--json` everywhere.** Every command with output can emit JSON.
-
 ## Quickstart
+
+Download an archive from the [releases page](https://github.com/zyvorai/zyvor-kubeza-public/releases) (Linux amd64 and arm64, with checksums, manifest and SBOMs; not signed), then:
 
 ```sh
 zkube preflight                # can this machine run it? (read only)
@@ -42,11 +29,25 @@ sudo zkube backup now          # verified
 
 Air-gapped: `zkube bundle --out ./out` on a connected machine, carry it over, then `zkube install server --offline`.
 
-## Download
+The current pre-release was tested as a single node. Multi-node clusters, upgrade, rollback and the eBPF dataplane were not tested on it; the [status table](#status) also reports runs of earlier builds. The release notes list what was run and the known issues.
 
-[**v0.1.0-rc6**](https://github.com/zyvorai/zyvor-kubeza-public/releases/tag/v0.1.0-rc6): Linux amd64 and arm64 archives, checksums, manifest and SBOMs (not signed). A pre-release for testing, not for production.
+<a id="why-kubeza"></a>
 
-This build was tested as a single node. Multi-node clusters, upgrade, rollback and the eBPF dataplane were not tested on it; the status table below also reports runs of earlier builds. The release notes list what was run and the known issues.
+## What you get
+
+| Feature | What it does |
+|---|---|
+| **Built on K3s** | A pinned, checksum-verified upstream K3s underneath. Kubeza does not fork or patch it. |
+| **Gateway and network** | The Setura Gateway API controller replaces the default ingress; zkube-net is the built-in CNI, with nftables NetworkPolicy, VXLAN, hostgw and WireGuard backends, and `zkube why net SRC DST PORT` to explain any allow or deny. |
+| **One binary, offline-first** | `zkube` is one stdlib-only Go binary with no third-party dependencies. Bundles carry an install to an air-gapped site. |
+| **Preflight and plan** | `zkube preflight` says what the node still needs; `zkube plan` and `--dry-run` show what would change before it does. |
+| **Licence and data** | A signed offline key checked locally; if it expires or is missing, a running cluster keeps running. Nothing is sent to us. Support bundles redact secrets and are never uploaded. |
+| **Console and checks** | `zkube ui` is a read-only web console with sign-in and built-in HTTPS; `zkube doctor --smoke` sends a real request. Every command with output can emit JSON. |
+| **Add-ons** | cert-manager, KubeVirt and CDI are pinned to real upstream releases and verified by sha256 when enabled. |
+
+Optional eBPF enforcement (`--dataplane ebpf`, Linux 6.6 or newer) has the same behaviour in our tests and is not faster; nftables stays the default and the automatic fallback. With the Netra add-on (licensed separately), `zkube net drops` and `zkube net flows --netra` show drops and flows.
+
+Two nodes on the VXLAN, hostgw and WireGuard backends and a three-node WireGuard mesh have been tested on VMs, with deny and allow policy and node drain. Real-hardware results are still to come.
 
 ## Also in the binary (still being validated)
 
