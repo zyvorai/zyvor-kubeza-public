@@ -2,6 +2,8 @@
 
 <img src="docs/assets/hero.svg" width="100%" alt="Zyvor Kubeza: a small Kubernetes for edge sites, built on K3s with gateway and network included.">
 
+<p align="center"><b>Kubernetes for the site with no platform team, with the gateway and network already inside.</b></p>
+
 [![License: Zyvor Production Licence v2.0](https://img.shields.io/badge/license-Zyvor_Production_Licence_v2.0-0071e3)](LICENSE)
 
 [Quickstart](#quickstart) &nbsp;·&nbsp; [Website](https://zyvorai.github.io/zyvor-kubeza-public/) &nbsp;·&nbsp; [Releases](https://github.com/zyvorai/zyvor-kubeza-public/releases) &nbsp;·&nbsp; [Status](#status)
@@ -38,15 +40,58 @@ The current pre-release was tested as a single node. Multi-node clusters, upgrad
 
 ## What you get
 
-| Feature | What it does |
-|---|---|
-| **Built on K3s** | A pinned, checksum-verified upstream K3s underneath. Kubeza does not fork or patch it. |
-| **Gateway and network** | The Setura Gateway API controller replaces the default ingress; zkube-net is the built-in CNI, with nftables NetworkPolicy, VXLAN, hostgw and WireGuard backends, and `zkube why net SRC DST PORT` to explain any allow or deny. |
-| **One binary, offline-first** | `zkube` is one stdlib-only Go binary with no third-party dependencies. Bundles carry an install to an air-gapped site. |
-| **Preflight and plan** | `zkube preflight` says what the node still needs; `zkube plan` and `--dry-run` show what would change before it does. |
-| **Licence and data** | A signed offline key checked locally; if it expires or is missing, a running cluster keeps running. Nothing is sent to us. Support bundles redact secrets and are never uploaded. |
-| **Console and checks** | `zkube ui` is a read-only web console with sign-in and built-in HTTPS; `zkube doctor --smoke` sends a real request. Every command with output can emit JSON. |
-| **Add-ons** | cert-manager, KubeVirt and CDI are pinned to real upstream releases and verified by sha256 when enabled. |
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**Built on K3s**<br>
+A pinned, checksum-verified upstream K3s underneath. Kubeza does not fork or patch it.
+
+</td>
+<td width="50%" valign="top">
+
+**Gateway and network**<br>
+The Setura Gateway API controller replaces the default ingress; zkube-net is the built-in CNI, with nftables NetworkPolicy, VXLAN, hostgw and WireGuard backends, and `zkube why net SRC DST PORT` to explain any allow or deny.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**One binary, offline-first**<br>
+`zkube` is one stdlib-only Go binary with no third-party dependencies. Bundles carry an install to an air-gapped site.
+
+</td>
+<td width="50%" valign="top">
+
+**Preflight and plan**<br>
+`zkube preflight` says what the node still needs; `zkube plan` and `--dry-run` show what would change before it does.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**Licence and data**<br>
+A signed offline key checked locally; if it expires or is missing, a running cluster keeps running. Nothing is sent to us. Support bundles redact secrets and are never uploaded.
+
+</td>
+<td width="50%" valign="top">
+
+**Console and checks**<br>
+`zkube ui` is a read-only web console with sign-in and built-in HTTPS; `zkube doctor --smoke` sends a real request. Every command with output can emit JSON.
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+
+**Add-ons**<br>
+cert-manager, KubeVirt and CDI are pinned to real upstream releases and verified by sha256 when enabled.
+
+</td>
+</tr>
+</table>
 
 Optional eBPF enforcement (`--dataplane ebpf`, Linux 6.6 or newer) has the same behaviour in our tests and is not faster; nftables stays the default and the automatic fallback. With the Netra add-on (licensed separately), `zkube net drops` and `zkube net flows --netra` show drops and flows.
 
