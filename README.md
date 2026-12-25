@@ -14,15 +14,21 @@ A small Kubernetes distribution for edge sites and private clouds, **built on K3
 
 ## Quickstart
 
-Download an archive from the [releases page](https://github.com/zyvorai/zyvor-kubeza-public/releases) (Linux amd64 and arm64, with checksums, manifest and SBOMs; not signed), then:
+These are the commands from the [v0.1.0-rc6 release notes](https://github.com/zyvorai/zyvor-kubeza-public/releases/tag/v0.1.0-rc6). Run them on a disposable Linux machine; for arm64 replace `amd64` in the file names. The assets are checksummed but not signed.
 
 ```sh
-zkube preflight                # can this machine run it? (read only)
-zkube plan server              # offline: exactly what install would do
-sudo zkube install server      # K3s, Setura, Gateway API CRDs
-sudo zkube doctor --smoke      # including a real request
-sudo zkube backup now          # verified
+curl -LO https://github.com/zyvorai/zyvor-kubeza-public/releases/download/v0.1.0-rc6/zkube_v0.1.0-rc6_linux_amd64.tar.gz
+curl -LO https://github.com/zyvorai/zyvor-kubeza-public/releases/download/v0.1.0-rc6/checksums.txt
+sha256sum --ignore-missing -c checksums.txt
+mkdir rc6 && tar xzf zkube_v0.1.0-rc6_linux_amd64.tar.gz -C rc6 && cd rc6
+
+sudo ./zkube preflight --cni zkube        # can this machine run it? (read only)
+sudo ./zkube install server --cni zkube   # shows the plan and asks
+sudo zkube doctor --smoke                 # including a real request
+sudo zkube backup now                     # verified
 ```
+
+`zkube plan server` shows offline what an install would do.
 
 Air-gapped: `zkube bundle --out ./out` on a connected machine, carry it over, then `zkube install server --offline`.
 
