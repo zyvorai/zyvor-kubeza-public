@@ -56,17 +56,6 @@ Two nodes on the VXLAN, hostgw and WireGuard backends and a three-node WireGuard
 
 Built but not yet run on real hardware: a fleet of sites (site agent and a small reference hub with signed desired state, rollout rings and an audit journal; run once on three VMs), high availability on embedded etcd (run once on three VMs, no real restore yet), first-boot provisioning, config as code (`zkube.yaml` and profiles), signed offline bundles with SBOM, a local registry mirror, certificate autopilot and scheduled backups, ingress migration to Gateway API, and a redacted support bundle.
 
-## Pricing
-
-| Plan | Price |
-|---|---|
-| Community | Free: production use up to 4 nodes and 64 cores |
-| Professional | $120 per node per year (₹11,899), minimum 10 nodes |
-| Enterprise | $300 per node per year (₹29,699), 24x7 sev-1 support and long-term backports |
-| Edge fleet | $18 per single-node site per year (₹1,799), from 250 sites; sold once the fleet console exists |
-
-Per node, excluding tax; rupee figures include GST. The licence only warns when over a limit and never stops a running cluster. Ordering opens with the first general release; v0.1.0-rc6 is for testing.
-
 ## Status
 
 | | |
@@ -81,6 +70,10 @@ Early access is for design partners. To talk to us, get in touch through the [Zy
 
 ## Licence
 
-Source-available under the [Zyvor Production Licence v2.0](LICENSE) (SPDX `LicenseRef-Zyvor-Production-2.0`). Copyright © 2026 Zyvor AI Labs Private Limited.
+**Free** on up to 3 nodes for your own use, production included.  
+**Free to evaluate** for 60 days on any number of nodes (not for production).  
+**Anything else** needs a paid order: [pricing](https://zyvor.dev/pricing) · sales@zyvor.dev
 
-**Free, with no order** ([Kubeza Public Free Use Addendum](FREE-USE-ADDENDUM.md)): evaluate on any number of nodes for 60 days (no production use), or run up to 3 nodes, production included. Other use needs a paid Order.
+Source-available under the [Zyvor Production Licence v2.0](LICENSE) with the
+[Free Use Addendum](FREE-USE-ADDENDUM.md). Those files are the terms; this is a summary.
+Earlier releases keep the licence they shipped with.
