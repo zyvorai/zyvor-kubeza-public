@@ -77,6 +77,6 @@ Early access is for design partners. To talk to us, get in touch through the [Zy
 
 ## Licence
 
-Zyvor Kubeza software is under the Zyvor Production Licence v2.0; production use requires a commercial licence from Zyvor AI Labs Private Limited. See [LICENSE](LICENSE). Security reports: [SECURITY.md](SECURITY.md).
+Source-available under the [Zyvor Production Licence v2.0](LICENSE) (SPDX `LicenseRef-Zyvor-Production-2.0`). Copyright © 2026 Zyvor AI Labs Private Limited.
 
-Kubernetes is a registered trademark of The Linux Foundation. K3s is a trademark of SUSE. Zyvor Kubeza is built on K3s but is not K3s, and is not affiliated with, endorsed by or sponsored by SUSE or Rancher.
+**Free, with no order** ([Kubeza Public Free Use Addendum](FREE-USE-ADDENDUM.md)): evaluate on any number of nodes for 60 days (no production use), or run up to 3 nodes, production included. Other use needs a paid Order.
