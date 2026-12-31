@@ -16,6 +16,8 @@ A small Kubernetes distribution for edge sites and private clouds, **built on K3
 
 ## Quickstart
 
+> **v0.1.0-rc6 is an old build.** It is the only one that can be downloaded from this repository; development has moved well past it and newer builds are not published here. Its release notes list known issues. To evaluate a current build, ask [sales@zyvor.dev](mailto:sales@zyvor.dev).
+
 These are the commands from the [v0.1.0-rc6 release notes](https://github.com/zyvorai/zyvor-kubeza-public/releases/tag/v0.1.0-rc6). Run them on a disposable Linux machine; for arm64 replace `amd64` in the file names. The assets are checksummed but not signed.
 
 ```sh
